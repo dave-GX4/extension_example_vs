@@ -1,0 +1,74 @@
+{
+  "name": "extension_example_vs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./dist/main.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "tsx esbuild.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ponch.extension.activate",
+        "title": "Activar extensión",
+        "category": "Ponch",
+        "enablement": "!ponch.isActivate"
+      },
+      {
+        "command": "ponch.extension.deactivate",
+        "title": "Desactivar extensión",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      },
+      {
+        "command": "ponch.message.info.modal.show",
+        "title": "Mostrar mensaje informativo modal",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      },
+      {
+        "command": "ponch.message.info.show",
+        "title": "Mostrar mensaje informativo normal",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      },
+      {
+        "command": "ponch.message.warning.show",
+        "title": "Mostrar mensaje de advertencia",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      },
+      {
+        "command": "ponch.message.error.show",
+        "title": "Mostrar mensaje de error",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      }
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "^1.146.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
