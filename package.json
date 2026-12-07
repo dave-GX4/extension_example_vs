@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "./dist/main.js",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -45,6 +48,12 @@
       {
         "command": "ponch.message.error.show",
         "title": "Mostrar mensaje de error",
+        "category": "Ponch",
+        "enablement": "ponch.isActivate"
+      },
+      {
+        "command": "ponch.message.progress.show",
+        "title": "Mostrar progreso de tarea",
         "category": "Ponch",
         "enablement": "ponch.isActivate"
       }

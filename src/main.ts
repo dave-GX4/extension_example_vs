@@ -1,4 +1,8 @@
 import * as vscode from 'vscode'
+import { activation, messageInfo, messageInfoModal } from './notifications/message.Info';
+import { messageWarning } from './notifications/message.warning';
+import { messageError } from './notifications/message.error';
+import { messageProgress } from './notifications/message.progress';
 
 export function activate(context: vscode.ExtensionContext){
     const cmdActivar = vscode.commands.registerCommand('ponch.extension.activate', () => {
@@ -27,69 +31,11 @@ export function activate(context: vscode.ExtensionContext){
         desactive();
     });
 
-    context.subscriptions.push(cmdActivar, cmdMessageInfoModal, cmdMessageInfo, cmdMessageWarning, cmdDesactivar);
-}
+    const cmdMessageProgress = vscode.commands.registerCommand('ponch.message.progress.show', async () => {
+        await messageProgress();
+    });
 
-export async function activation(){
-    vscode.commands.executeCommand('setContext', 'ponch.isActivate', true);
-}
-
-export async function messageError(){
-    const message = await vscode.window.showErrorMessage(
-        "Error de prueba: Hola mundo"
-    )
-}
-
-export async function messageWarning(){
-    const message = await vscode.window.showWarningMessage(
-        "Advertencia de prueba: Hola mundo",
-        /*{
-            modal: true,
-            detail: "Esta es una advertencia de prueba"
-        },*/
-        { title: "Aceptar" },
-        { title: "Cerrar", isCloseAffordance: true }
-    )
-
-    if (message?.title === "Aceptar") {
-        vscode.window.showInformationMessage("Has aceptado...");
-    }
-}
-
-export async function messageInfoModal(){
-    const message = await vscode.window.showInformationMessage(
-        "Notificacion de prueba: Hola mundo",
-        {
-            modal: true,
-            detail: "Esta es una notificacion de prueba"
-        },
-        "Aceptar", 
-        "Cerrar"    
-    )
-
-    if (message === "Aceptar"){
-        vscode.window.showInformationMessage("Has aceptado...")
-    } else if (message === "Cerrar"){
-        // para cerrar ventana
-    } else {
-        vscode.commands.executeCommand('workbench.action.closeWindow');
-    }
-}
-
-export async function messageInfo(){
-    const message = await vscode.window.showInformationMessage(
-        "Notificacion de prueba: Hola mundo",
-        /*{
-            modal: false,
-            detail: "Esta es una notificacion de prueba"
-        },*/
-        { title: "Aceptar" },
-        { title: "Cerrar", isCloseAffordance: true }
-    )
-
-    if (message?.title === "Aceptar"){
-        vscode.window.showInformationMessage("Has aceptado...")
-    }
+    context.subscriptions.push(cmdActivar, cmdMessageInfoModal, cmdMessageInfo, cmdMessageWarning, cmdDesactivar, cmdMessageError, cmdMessageProgress);
 }
 
 export function desactive(){
