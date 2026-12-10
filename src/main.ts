@@ -25,14 +25,14 @@ export function activate(context: vscode.ExtensionContext){
         messageError();
     });
 
+    const cmdMessageProgress = vscode.commands.registerCommand('ponch.message.progress.show', async () => {
+        await messageProgress();
+    });
+
     const cmdDesactivar = vscode.commands.registerCommand('ponch.extension.deactivate', () => {
         vscode.commands.executeCommand('setContext', 'ponch.isActivate', false);
 
         desactive();
-    });
-
-    const cmdMessageProgress = vscode.commands.registerCommand('ponch.message.progress.show', async () => {
-        await messageProgress();
     });
 
     context.subscriptions.push(cmdActivar, cmdMessageInfoModal, cmdMessageInfo, cmdMessageWarning, cmdDesactivar, cmdMessageError, cmdMessageProgress);
