@@ -57,6 +57,20 @@
         "category": "Ponch",
         "enablement": "ponch.isActivate"
       }
+    ],
+    "themes":[
+      {
+        "id": "ponch-noel-hearth",
+        "label": "Ponch Noel Hearth",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ponch-noel-hearth.json"
+      },
+      {
+        "id": "ponch-frost-&-copper",
+        "label": "Ponch Frost & Copper",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ponch-frost-&-copper.json"
+      }
     ]
   },
   "keywords": [],
