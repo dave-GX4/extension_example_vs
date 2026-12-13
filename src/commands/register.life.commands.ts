@@ -1,12 +1,16 @@
-/*import * as vscode from 'vscode'
+import * as vscode from 'vscode'
 import { activation, messageInfo, messageInfoModal } from '../notifications/message.Info';
 import { messageWarning } from '../notifications/message.warning';
 import { messageError } from '../notifications/message.error';
 import { messageProgress } from '../notifications/message.progress';
 
-export function activate(context: vscode.ExtensionContext) {
+export function registerLifeCommands(context: vscode.ExtensionContext) {
     const cmdActivar = vscode.commands.registerCommand('ponch.extension.activate', () => {
         activation();
+    });
+
+    const cmdDeactivate = vscode.commands.registerCommand('ponch.extension.deactivate', () => {
+        vscode.commands.executeCommand('setContext', 'ponch.isActivate', false);
     });
 
     const cmdMessageInfoModal = vscode.commands.registerCommand('ponch.message.info.modal.show', async () => {
@@ -29,14 +33,13 @@ export function activate(context: vscode.ExtensionContext) {
         await messageProgress();
     });
 
-    const cmdDesactivar = vscode.commands.registerCommand('ponch.extension.deactivate', () => {
-        vscode.commands.executeCommand('setContext', 'ponch.isActivate', false);
-
-        desactive();
-    });
-
-    context.subscriptions.push(cmdActivar, cmdMessageInfoModal, cmdMessageInfo, cmdMessageWarning, cmdDesactivar, cmdMessageError, cmdMessageProgress);
+    context.subscriptions.push(
+        cmdActivar, 
+        cmdDeactivate, 
+        cmdMessageInfoModal, 
+        cmdMessageInfo, 
+        cmdMessageWarning, 
+        cmdMessageError, 
+        cmdMessageProgress
+    );
 }
-
-export function desactive(){
-}*/
